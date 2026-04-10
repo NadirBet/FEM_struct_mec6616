@@ -1,0 +1,571 @@
+% =============================================================================
+% SECTION 3 - MODEL RESULTS
+% =============================================================================
+
+\slidesection{Résultats par modèle}{Accord en efforts axiaux et comportement du flux de cisaillement selon la configuration}
+
+% ---- SQUARE AXIAL -----------------------------------------------------------
+\begin{frame}{SQUARED : efforts axiaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.60\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/ws200_sc10_with_moments.png}
+      \figurecaptionline{Square SC10 : efforts axiaux HW1 vs MEF}
+    \column{0.36\textwidth}
+      \begin{block}{Interprétation}
+        \small
+        \begin{itemize}
+          \item Géométrie de référence
+          \item Cas de symétrie le plus propre
+          \item MAPE HW1 = 3.93\%
+        \end{itemize}
+      \end{block}
+      \keytakeaway{Square définit la forme de référence des efforts et l'échelle de référence des erreurs.}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{SQUARED : efforts axiaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Commencer les résultats par modèle par le cas le plus propre. Square
+        est celui qui doit inspirer le plus de confiance à la fois dans
+        l'extraction MEF et dans la comparaison au devoir. Le niveau d'erreur
+        observé ici sert ensuite de référence pour lire tous les autres
+        résultats d'effort axial.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Géométrie de référence
+          \item MAPE de référence
+          \item Répartition de référence des efforts
+        \end{itemize}
+      }
+      \transitionblock{Rester sur le même modèle et montrer maintenant la comparaison de flux de cisaillement avec une figure plus lisible.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- SQUARE SHEAR -----------------------------------------------------------
+\begin{frame}{SQUARED : flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.62\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/ws200_shear_perimeter_with_moments.png}
+      \figurecaptionline{Square : flux de cisaillement autour du périmètre}
+    \column{0.34\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/hw2_group_compare_with_moments.png}
+      \figurecaptionline{Comparaison groupée HW2 vs MEF}
+
+      \vspace{0.4em}
+      \begin{block}{Lecture}
+        \small
+        Les peaux sont mieux reproduites que les longerons ; MAPE HW2 = 8.61\%.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{SQUARED : flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Utiliser le flux de cisaillement de Square pour définir à quoi
+        ressemble une bonne comparaison HW2. Le graphe périmétrique montre que
+        la tendance analytique suit raisonnablement la tendance MEF, tandis que
+        la comparaison groupée montre que les peaux sont généralement mieux
+        reproduites que les longerons.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Bon accord global en HW2
+          \item Les longerons divergent plus que les peaux
+          \item Cas de référence pour le flux de cisaillement
+        \end{itemize}
+      }
+      \transitionblock{Passer ensuite à Tapered0 et se demander ce qui change quand la section locale reste la même mais que le plan se rétrécit.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- TAPERED0 AXIAL ---------------------------------------------------------
+\begin{frame}{TAPERED0 : efforts axiaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.60\textwidth}
+      \safeincludegraphics[width=\linewidth]{tapered0_package/with_moments/plots/ws200_sc10_with_moments.png}
+      \figurecaptionline{Tapered0 SC10 : efforts axiaux HW1 vs MEF}
+    \column{0.36\textwidth}
+      \begin{block}{Interprétation}
+        \small
+        \begin{itemize}
+          \item Même section locale que Square
+          \item Le rétrécissement en plan change le chemin de charge
+          \item MAPE HW1 = 4.30\%
+        \end{itemize}
+      \end{block}
+      \keytakeaway{L'accord local sur les efforts axiaux reste solide même lorsque l'organisation spanwise devient non prismatique.}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{TAPERED0 : efforts axiaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Insister sur le fait que Tapered0 constitue une comparaison contrôlée
+        avec Square. La section à WS = 200 est la même ; la géométrie locale du
+        devoir n'a donc pas changé. Le léger glissement de la qualité d'accord
+        vient du tracé spanwise rétréci, et non d'une modification de la
+        formule locale d'effort.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Même section
+          \item Chemin spanwise différent
+          \item Variation modérée de l'accord HW1
+        \end{itemize}
+      }
+      \transitionblock{Montrer ensuite comment cette même idée apparaît côté flux de cisaillement.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- TAPERED0 SHEAR ---------------------------------------------------------
+\begin{frame}{TAPERED0 : flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.62\textwidth}
+      \safeincludegraphics[width=\linewidth]{tapered0_package/with_moments/plots/ws200_shear_perimeter_with_moments.png}
+      \figurecaptionline{Tapered0 : flux de cisaillement autour du périmètre}
+    \column{0.34\textwidth}
+      \safeincludegraphics[width=\linewidth]{tapered0_package/with_moments/plots/hw2_group_compare_with_moments.png}
+      \figurecaptionline{Comparaison groupée HW2 vs MEF}
+
+      \vspace{0.4em}
+      \begin{block}{Lecture}
+        \small
+        Tapered0 donne la plus faible MAPE HW2 parmi les modèles rectangulaires : 6.60\%.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{TAPERED0 : flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Tapered0 est intéressant parce que la méthode rectangulaire HW2 s'y
+        comporte très bien. Le message principal n'est pas que le taper ne
+        compte pas, mais qu'un taper modéré en plan reste dans le domaine utile
+        du modèle rectangulaire groupé de flux de cisaillement.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Cas HW2 le plus performant de la famille rectangulaire
+          \item Le taper seul ne casse pas la méthode
+          \item Contraste utile avec Tapered2 ensuite
+        \end{itemize}
+      }
+      \transitionblock{Comparer maintenant avec Tapered1, où la section locale reste identique mais la stratégie de lisses change.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- TAPERED1 AXIAL ---------------------------------------------------------
+\begin{frame}{TAPERED1 : efforts axiaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.60\textwidth}
+      \safeincludegraphics[width=\linewidth]{tapered1_package/with_moments/plots/ws200_sc10_with_moments.png}
+      \figurecaptionline{Tapered1 SC10 : efforts axiaux HW1 vs MEF}
+    \column{0.36\textwidth}
+      \begin{block}{Interprétation}
+        \small
+        \begin{itemize}
+          \item Même section locale que Square
+          \item Lisses parallèles
+          \item Meilleure MAPE rectangulaire pour HW1 = 3.51\%
+        \end{itemize}
+      \end{block}
+      \keytakeaway{Tapered1 donne la meilleure moyenne pour HW1, mais la redistribution locale peut toujours compter.}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{TAPERED1 : efforts axiaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Présenter Tapered1 comme le cas subtil. L'accord moyen de HW1 y est le
+        meilleur parmi les modèles rectangulaires, mais cela ne signifie pas
+        que chaque effort local est parfait. C'est ici qu'il faut rappeler
+        qu'une faible erreur moyenne ne garantit pas une faible erreur locale
+        partout.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Meilleur accord moyen
+          \item Même section, redistribution différente
+          \item Bon exemple de moyenne contre erreur locale
+        \end{itemize}
+      }
+      \transitionblock{Montrer ensuite si cette même subtilité apparaît du côté du flux de cisaillement.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- TAPERED1 SHEAR ---------------------------------------------------------
+\begin{frame}{TAPERED1 : flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.62\textwidth}
+      \safeincludegraphics[width=\linewidth]{tapered1_package/with_moments/plots/ws200_shear_perimeter_with_moments.png}
+      \figurecaptionline{Tapered1 : flux de cisaillement autour du périmètre}
+    \column{0.34\textwidth}
+      \safeincludegraphics[width=\linewidth]{tapered1_package/with_moments/plots/hw2_group_compare_with_moments.png}
+      \figurecaptionline{Comparaison groupée HW2 vs MEF}
+
+      \vspace{0.4em}
+      \begin{block}{Lecture}
+        \small
+        MAPE HW2 = 9.06\% ; toujours valide, mais moins propre que Tapered0.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{TAPERED1 : flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        La comparaison de cisaillement de Tapered1 renforce l'idée que la
+        géométrie peut déplacer la source d'erreur même quand la section locale
+        à WS = 200 n'a pas changé. Ce modèle reste dans une plage utile pour
+        HW2, mais il n'est plus le cas rectangulaire le plus propre.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Cas HW2 encore valide
+          \item Un peu plus sensible que Tapered0
+          \item Bonne transition vers Tapered2
+        \end{itemize}
+      }
+      \transitionblock{Passer maintenant à Tapered2, où la section locale change réellement et où le niveau de contrainte augmente.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- TAPERED2 AXIAL ---------------------------------------------------------
+\begin{frame}{TAPERED2 : efforts axiaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.60\textwidth}
+      \safeincludegraphics[width=\linewidth]{tapered2_package/with_moments/plots/ws200_sc10_with_moments.png}
+      \figurecaptionline{Tapered2 SC10 : efforts axiaux HW1 vs MEF}
+    \column{0.36\textwidth}
+      \begin{block}{Interprétation}
+        \small
+        \begin{itemize}
+          \item La hauteur locale tombe à 15 in
+          \item $I_y$ diminue fortement
+          \item MAPE HW1 = 3.83\%
+        \end{itemize}
+      \end{block}
+      \keytakeaway{Le niveau d'effort augmente parce que la section devient plus faible en flexion, pas parce que le devoir cesse de fonctionner.}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{TAPERED2 : efforts axiaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Tapered2 est le cas rectangulaire le plus chargé parce que la hauteur
+        locale de section diminue, et que l'inertie de flexion diminue avec
+        elle. Le message important est que le devoir continue de très bien
+        suivre la MEF corrigée, même si le niveau absolu des efforts est
+        nettement plus élevé.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Hauteur de section plus faible
+          \item Réponse en effort plus forte
+          \item HW1 reste robuste
+        \end{itemize}
+      }
+      \transitionblock{Montrer maintenant le flux de cisaillement, où Tapered2 devient le cas rectangulaire valide le plus difficile.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- TAPERED2 SHEAR ---------------------------------------------------------
+\begin{frame}{TAPERED2 : flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.62\textwidth}
+      \safeincludegraphics[width=\linewidth]{tapered2_package/with_moments/plots/ws200_shear_perimeter_with_moments.png}
+      \figurecaptionline{Tapered2 : flux de cisaillement autour du périmètre}
+    \column{0.34\textwidth}
+      \safeincludegraphics[width=\linewidth]{tapered2_package/with_moments/plots/hw2_group_compare_with_moments.png}
+      \figurecaptionline{Comparaison groupée HW2 vs MEF}
+
+      \vspace{0.4em}
+      \begin{block}{Lecture}
+        \small
+        MAPE HW2 = 11.27\% ; le cas rectangulaire valide le plus exigeant pour le cisaillement.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{TAPERED2 : flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Tapered2 est l'endroit où la méthode rectangulaire HW2 devient la plus
+        tendue tout en restant utilisable. La réduction de hauteur modifie
+        suffisamment la géométrie pour rendre la comparaison groupée du flux de
+        cisaillement nettement plus difficile que pour les cas à hauteur
+        constante.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Cas rectangulaire HW2 valide le plus difficile
+          \item La sensibilité géométrique devient visible
+          \item Reste interprétable
+        \end{itemize}
+      }
+      \transitionblock{Après la famille rectangulaire, passer à NACA et séparer le bon résultat HW1 du mauvais résultat HW2.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- NACA CORRECTION --------------------------------------------------------
+\begin{frame}{NACA 1410 : pourquoi un devoir paraît mauvais et l'autre bon}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \includegraphics[width=\linewidth]{generated/naca_hw1_correction_error_compare.png}
+      \figurecaptionline{Même coupe MEF, traitement géométrique du devoir différent}
+    \column{0.38\textwidth}
+      \begin{block}{Ce qui a changé}
+        \small
+        \begin{itemize}
+          \item La coupe MEF est restée la même
+          \item Le devoir de départ supposait une section symétrique
+          \item Le devoir corrigé a utilisé des booms dérivés du maillage et des axes centroidaux
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Pourquoi c'est légitime}
+        \small
+        La théorie du devoir demande déjà le centroïde, $I_y$, $I_z$, $I_{yz}$
+        et la formule en section dissymétrique. La correction applique donc
+        correctement cette théorie à la coupe NACA cambrée.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{NACA 1410 : pourquoi un devoir paraît mauvais et l'autre bon}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        C'est la façon la plus propre de raconter l'histoire de NACA.
+        L'observable MEF n'a pas changé. Ce qui a changé, c'est le traitement
+        géométrique du devoir. Le mauvais cas utilisait une section de départ
+        symétrique ; le bon cas utilisait la section réelle dérivée du maillage
+        et les axes centroidaux. C'est pour cela que l'erreur tombe d'environ
+        23 \% à environ 3 \%.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Même coupe MEF dans les deux branches
+          \item L'amélioration vient de la correction du devoir
+          \item La correction est cohérente avec la théorie du devoir
+        \end{itemize}
+      }
+      \transitionblock{Montrer maintenant le résultat HW1 corrigé de NACA comme branche de validation finale digne de confiance.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- NACA AXIAL -------------------------------------------------------------
+\begin{frame}{NACA 1410 : efforts axiaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.60\textwidth}
+      \safeincludegraphics[width=\linewidth]{naca_package/case_studies/02_cut_mesh_centroid_3pct/plots/naca_hw1_summary_corrected_with_moments.png}
+      \figurecaptionline{NACA : résumé corrigé de HW1}
+    \column{0.36\textwidth}
+      \begin{block}{Interprétation}
+        \small
+        \begin{itemize}
+          \item Section courbe et asymétrique
+          \item Géométrie des booms dérivée du maillage
+          \item MAPE HW1 corrigée = 3.02\%
+        \end{itemize}
+      \end{block}
+      \keytakeaway{NACA montre que la complexité géométrique ne casse pas automatiquement HW1 si la section est construite correctement.}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{NACA 1410 : efforts axiaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        C'est l'un des messages de physique les plus forts du projet. NACA ne
+        rate pas parce qu'il est complexe ; il rate seulement s'il est traité
+        avec de mauvaises hypothèses géométriques. Une fois la section
+        reconstruite à partir des coordonnées réelles du maillage et du
+        centroïde, HW1 devient l'une des meilleures comparaisons de tout le
+        jeu de résultats.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item La complexité seule n'est pas le problème
+          \item Le traitement géométrique était la clé
+          \item Le HW1 corrigé de NACA est excellent
+        \end{itemize}
+      }
+      \transitionblock{Montrer maintenant le résultat de flux de cisaillement pour NACA, où la géométrie pousse réellement le devoir hors de son domaine valable.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- NACA SHEAR -------------------------------------------------------------
+\begin{frame}{NACA 1410 : flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \safeincludegraphics[width=\linewidth]{naca_package/case_studies/02_cut_mesh_centroid_3pct/plots/hw2_group_compare_with_moments.png}
+      \figurecaptionline{NACA : comparaison groupée HW2 vs MEF}
+    \column{0.38\textwidth}
+      \safeincludegraphics[width=\linewidth]{naca_package/case_studies/02_cut_mesh_centroid_3pct/plots/ws200_shear_flow.png}
+      \figurecaptionline{Champ brut de cisaillement de coque MEF à WS = 200}
+
+      \vspace{0.4em}
+      \begin{block}{Lecture}
+        \small
+        MAPE HW2 = 244.3\%. Le modèle rectangulaire de flux de cisaillement n'est pas physiquement valide ici.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{NACA 1410 : flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        C'est l'endroit où il faut formuler clairement la limite de méthode.
+        Le résultat HW2 sur NACA n'est pas seulement un mauvais ajustement ; ce
+        sont les hypothèses mêmes du périmètre rectangulaire qui ne
+        correspondent plus à la géométrie. Le champ brut de cisaillement MEF
+        aide à rendre cela crédible, car il montre visuellement qu'une section
+        courbe est forcée dans une interprétation groupée rectangulaire.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item NACA HW2 est hors domaine
+          \item Il s'agit d'une limite dictée par la géométrie
+          \item L'invalidité reste physiquement interprétable
+        \end{itemize}
+      }
+      \transitionblock{Prendre maintenant du recul et résumer toute la famille dans une synthèse croisée.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- CROSS-MODEL SUMMARY ----------------------------------------------------
+\begin{frame}{Synthèse des erreurs entre modèles}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.50\textwidth}
+      \begin{block}{Précision de HW1}
+        \small
+        \begin{tabular}{lc}
+          \toprule
+          Modèle & MAPE \\
+          \midrule
+          SQUARED  & 3.93\% \\
+          TAPERED0 & 4.30\% \\
+          TAPERED1 & 3.51\% \\
+          TAPERED2 & 3.83\% \\
+          NACA     & 3.02\% \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+
+      \begin{block}{Lecture}
+        \small
+        HW1 est robuste sur toute la famille corrigée, y compris NACA après
+        correction géométrique.
+      \end{block}
+    \column{0.46\textwidth}
+      \begin{block}{Précision de HW2}
+        \small
+        \begin{tabular}{lc}
+          \toprule
+          Modèle & MAPE \\
+          \midrule
+          SQUARED  & 8.61\% \\
+          TAPERED0 & 6.60\% \\
+          TAPERED1 & 9.06\% \\
+          TAPERED2 & 11.27\% \\
+          NACA     & 244.3\% \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+
+      \begin{block}{Lecture}
+        \small
+        HW2 reste utile pour la famille rectangulaire et atteint sa limite de
+        méthode sur NACA.
+      \end{block}
+  \end{columns}
+
+  \vspace{0.35em}
+  {\footnotesize\color{gray!80}La valeur HW1 de NACA affichée ci-dessus correspond au cas centroidal corrigé ; le devoir initial non corrigé donnait environ 23.1\% de MAPE avec la même coupe MEF.}
+\end{frame}
+
+\begin{speakerframe}{Synthèse des erreurs entre modèles}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Cette diapositive condense toute la partie modèle par modèle en une
+        lecture d'ingénierie nette. Le devoir en efforts axiaux reste très
+        solide sur toute la famille corrigée. Le devoir en flux de cisaillement
+        reste utile pour les sections rectangulaires, mais ses hypothèses
+        deviennent décisives dès que la géométrie s'éloigne du périmètre de box
+        pour lequel il a été dérivé.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item HW1 fort sur tous les cas corrigés
+          \item HW2 utile mais conditionnel pour les sections de type box
+          \item NACA sépare correction robuste et vraie limite
+        \end{itemize}
+      }
+      \transitionblock{Montrer ensuite le recouvrement des efforts afin de visualiser la tendance globale avec une figure plus large.}
+  \end{columns}
+\end{speakerframe}
+
+\begin{frame}{Superposition des efforts entre modèles}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.68\textwidth}
+      \safeincludegraphics[width=\linewidth]{postprocess_workflow/comparison_plots/overlay_all_models_sc10.png}
+      \figurecaptionline{Superposition SC10 sur l'ensemble des modèles}
+    \column{0.28\textwidth}
+      \begin{block}{Lecture}
+        \small
+        \begin{itemize}
+          \item Square, T0 et T1 restent proches comme famille à section identique
+          \item T2 se relève parce que la hauteur de section diminue
+          \item NACA s'écarte parce que la classe de géométrie change
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Superposition des efforts entre modèles}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Utiliser cette superposition pour montrer que les tendances de la
+        famille sont elles-mêmes physiquement cohérentes. La famille à section
+        identique reste regroupée, Tapered2 monte parce que son inertie locale
+        de flexion baisse, et NACA s'écarte parce que la classe géométrique
+        change, non parce que le workflow a échoué.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item La famille à section identique reste groupée
+          \item Tapered2 réagit à la baisse de hauteur
+          \item NACA se sépare pour des raisons géométriques
+        \end{itemize}
+      }
+      \transitionblock{Passer maintenant aux diapositives de validation et de conclusion pour rendre la comparaison pleinement défendable.}
+  \end{columns}
+\end{speakerframe}

@@ -1,0 +1,215 @@
+% =============================================================================
+% ANNEXE
+% =============================================================================
+
+\appendix
+
+% ---- APPENDIX: FULL MAPE TABLE ----------------------------------------------
+\begin{frame}{Annexe : résumé complet des erreurs}
+  \small
+  \begin{block}{MAPE HW1 --- référence corrigée}
+    \scriptsize
+    \begin{tabular}{l
+        S[round-precision=2,table-format=3.2]
+        S[table-format=5.0,group-separator={,}]
+        S[table-format=5.0,group-separator={,}]
+        S[round-precision=2,table-format=3.2]
+        S[table-format=5.0,group-separator={,}]}
+      \toprule
+      Modèle
+        & {MAPE SC10 (\%)}
+        & {MAE SC10 (lb)}
+        & {Max SC10 (lb)}
+        & {MAPE SC20 (\%)}
+        & {Max SC20 (lb)} \\
+      \midrule
+      SQUARED  & 3.93  & 1316  & 2306  & 3.93 & 2306 \\
+      TAPERED0 & 4.30  & 1442  & 2865  & 4.30 & 2865 \\
+      TAPERED1 & 3.51  & 1175  & 6211  & 3.51 & 6211 \\
+      TAPERED2 & 3.83  & 1712  & 7986  & 3.83 & 7986 \\
+      NACA     & 3.02  & 1694  & 9423  & 3.02 & 9423 \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+
+  \begin{block}{MAPE HW2 --- référence corrigée, SC10}
+    \scriptsize
+    \begin{tabular}{l
+        S[round-precision=1,table-format=3.1]
+        S[table-format=4.0,group-separator={,}]
+        S[table-format=4.0,group-separator={,}]
+        S[table-format=4.0,group-separator={,}]}
+      \toprule
+      Modèle
+        & {MAPE (\%)}
+        & {Pic HW $|q|$ (lb/in)}
+        & {Pic MEF $|q|$ (lb/in)}
+        & {Erreur max (lb/in)} \\
+      \midrule
+      SQUARED  & 8.6   & 1424 & 1751 & 175  \\
+      TAPERED0 & 6.6   & 1468 & 1755 & 212  \\
+      TAPERED1 & 9.1   & 1468 & 1721 & 204  \\
+      TAPERED2 & 11.3  & 1957 & 1798 & 277  \\
+      NACA     & 244.3 & 2746 & 2403 & 1725 \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+\end{frame}
+
+% ---- APPENDIX: SECTION PROPERTIES -------------------------------------------
+\begin{frame}{Annexe : propriétés de section à WS\,=\,200}
+  \small
+  \begin{tabular}{l
+      S[table-format=2.0]
+      S[table-format=4.1,group-separator={,}]
+      S[table-format=5.0,group-separator={,}]
+      S[table-format=2.1]
+      S[table-format=2.1]
+      S[table-format=4.0,group-separator={,}]
+      l}
+    \toprule
+    Modèle
+      & {Largeur (in)}
+      & {$I_y$ (in$^4$)}
+      & {$I_z$ (in$^4$)}
+      & {$I_{yz}$ (in$^4$)}
+      & {$\bar z$ (in)}
+      & {$A_\text{cell}$ (in$^2$)}
+      & Formule de flexion \\
+    \midrule
+    SQUARED  & 60 & 2600.0 & {---} & 0    & 0    & 1200 & Symétrique \\
+    TAPERED0 & 60 & 2600.0 & {---} & 0    & 0    & 1200 & Symétrique \\
+    TAPERED1 & 60 & 2600.0 & {---} & 0    & 0    & 1200 & Symétrique \\
+    TAPERED2 & 60 & 1462.5 & {---} & 0    & 0    & 900  & Symétrique \\
+    NACA     & 60 & 770.7  & 9100  & 31.7 & -1.1 & {$\sim$750} & Dissymétrique \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.49\textwidth}
+      \begin{block}{Calcul de $I_y$ (famille rectangulaire)}
+        \small
+        \[
+          I_y = \sum_{i=1}^{26} A_i z_i^2
+              = 26\,z_{\max}^2
+        \]
+        SQ/T0/T1 : $26 \times 10^2 = 2600$\\
+        T2 : $26 \times 7.5^2 = 1462.5$
+      \end{block}
+    \column{0.49\textwidth}
+      \begin{block}{Correction du centroïde pour NACA}
+        \small
+        \[
+          \bar z = \frac{\sum A_i z_i}{\sum A_i} = -1.062\;\text{in}
+        \]
+        \[
+          I_y = \sum A_i (z_i - \bar z)^2 = 770.7\;\text{in}^4
+        \]
+        Source : \texttt{naca\_ws200\_section\_properties.csv}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ---- APPENDIX: SQUARE HW2 DETAIL --------------------------------------------
+\begin{frame}{Annexe : détail de HW2 pour Square}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.49\textwidth}
+      \begin{block}{SC10 --- référence corrigée}
+        \scriptsize
+        \begin{tabular}{lrrr}
+          \toprule
+          Groupe & HW $q$ & MEF $q$ & Erreur \\
+                & (lb/in) & (lb/in) & (\%) \\
+          \midrule
+          Peau sup.   & $-$154   & $-$162   & 5.2\%  \\
+          Peau inf.   & $-$154   & $-$162   & 5.2\%  \\
+          Longeron av. & 1\,116   & 1\,286   & 13.2\% \\
+          Longeron arr. & $-$1\,424 & $-$1\,599 & 10.9\% \\
+          \bottomrule
+        \end{tabular}
+
+        \vspace{0.3em}
+        Peaux : dominées par le couple $\Rightarrow$ faible erreur.\\
+        Longerons : dominés par $\Delta P$ $\Rightarrow$ l'erreur s'accumule.
+      \end{block}
+
+      \vspace{0.3em}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/hw2_panel_components_with_moments.png}
+      \figurecaptionline{Décomposition des composantes : $q_\text{open}$, $q_0$, $q_\text{torque}$}
+
+    \column{0.49\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/ws200_shear_box_with_moments.png}
+      \figurecaptionline{Intensité du flux de cisaillement sur la section (Square)}
+
+      \vspace{0.3em}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/ws200_shear_perimeter_with_moments.png}
+      \figurecaptionline{$q$ en fonction de l'arc périmétrique : HW (en marches) vs MEF (lisse)}
+  \end{columns}
+\end{frame}
+
+% ---- APPENDIX: PACKAGE PATHS ------------------------------------------------
+\begin{frame}{Annexe : emplacements finaux des packages}
+  \small
+  \begin{tabularx}{\textwidth}{l X}
+    \toprule
+    Modèle & Package de référence corrigée \\
+    \midrule
+    SQUARED  & \texttt{square\_with\_moments\_package/with\_moments/} \\
+    TAPERED0 & \texttt{tapered0\_package/with\_moments/} \\
+    TAPERED1 & \texttt{tapered1\_package/with\_moments/} \\
+    TAPERED2 & \texttt{tapered2\_package/with\_moments/} \\
+    NACA     & \texttt{naca\_package/case\_studies/02\_cut\_mesh\_centroid\_3pct/} \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.6em}
+  \begin{block}{Arborescence}
+    \scriptsize
+    \begin{tabular}{ll}
+      \texttt{fem\_run\_package/<MODEL>/} & Sorties solveur corrigées \\
+      \texttt{postprocess\_workflow/extractions/<MODEL>/} & CSV et figures extraits \\
+      \texttt{<model>\_package/with\_moments/} & Package final utilisé dans le deck \\
+      \texttt{naca\_package/case\_studies/.../} & Études de cas de correction NACA \\
+    \end{tabular}
+  \end{block}
+\end{frame}
+
+% ---- APPENDIX: DATA INDEX ---------------------------------------------------
+\begin{frame}{Annexe : tables de données principales}
+  \scriptsize
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.49\textwidth}
+      \begin{block}{Données d'extraction MEF (par modèle)}
+        \begin{tabular}{ll}
+          \texttt{applied\_loads.csv}         & FORCE/MOMENT lus \\
+          \texttt{ws200\_cut\_bar\_forces.csv} & Table de coupe à 26 lignes \\
+          \texttt{ws200\_shell\_shear.csv}    & $N_{xy}$ des coques \\
+          \texttt{ws200\_summary.csv}         & Cisaillement moyen par groupe \\
+          \texttt{station\_aggregates.csv}    & Agrégation des efforts par station \\
+          \texttt{probe\_traces.csv}          & Sondes de déplacement \\
+          \texttt{solver\_warnings.csv}       & Avertissements éventuels \\
+        \end{tabular}
+      \end{block}
+
+    \column{0.49\textwidth}
+      \begin{block}{Données de comparaison (par modèle)}
+        \begin{tabular}{ll}
+          \texttt{ws200\_sc10\_*\_comparison.csv} & HW vs MEF par lisse \\
+          \texttt{ws200\_sc20\_*\_comparison.csv} & Même chose pour SC20 \\
+          \texttt{error\_summary\_*.csv}          & MAPE, MAE, RMSE \\
+          \texttt{homework\_member\_forces\_*.csv} & Efforts HW1 \\
+          \texttt{hw2\_group\_comparison\_*.csv}   & Groupes HW2 \\
+          \texttt{hw2\_panel\_details\_*.csv}      & Panneaux HW2 \\
+          \texttt{hw2\_error\_summary\_*.csv}      & Erreurs HW2 \\
+        \end{tabular}
+      \end{block}
+
+      \begin{block}{Géométrie spécifique à NACA}
+        \begin{tabular}{ll}
+          \texttt{naca\_ws200\_mesh\_layout.csv} & 26 booms $(y,z)$ \\
+          \texttt{naca\_ws200\_section\_properties.csv} & $I_y$, $I_z$, $I_{yz}$, $\bar z$ \\
+        \end{tabular}
+      \end{block}
+  \end{columns}
+\end{frame}

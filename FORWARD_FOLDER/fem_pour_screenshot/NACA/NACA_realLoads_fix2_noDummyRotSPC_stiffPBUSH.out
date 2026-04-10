@@ -1,0 +1,265 @@
+ ************************************************************************
+ **                                                                    **
+ **                                                                    **
+ **                    Altair OptiStruct(TM) 2021.2                    **
+ **                                                                    **
+ **             Advanced Engineering Analysis, Design and              **
+ **        Optimization Software from Altair Engineering, Inc.         **
+ **                                                                    **
+ **   OptiStruct includes an enhanced proprietary version of NASTRAN   **
+ **                                                                    **
+ **                                                                    **
+ **                 Windows 10  (Build 9200)  C4079-13                 **
+ **         16 CPU:  Intel(R) Core(TM) i7-10700 CPU @ 2.90GHz          **
+ **                    22173 MB RAM,  37369 MB swap                    **
+ **                                                                    **
+ ** Build: 1081216uwn33212_Ce64RB68UH14M:195128-000  46004000000000004 **
+ ************************************************************************
+ **  COPYRIGHT (C) 1996-2021                 Altair Engineering, Inc.  **
+ ** All Rights Reserved.  Copyright notice does not imply publication. **
+ **         Contains trade secrets of Altair Engineering, Inc.         **
+ ** Decompilation or disassembly of this software strictly prohibited. **
+ ************************************************************************
+ 
+  
+ *** OptiStruct defaults set from:
+   install config file: C:/Program Files/Altair/2021.2/hwsolvers/optistruct.cfg.
+  
+  
+ NOTE # 9199
+ MSGLMT=STRICT is active, all messages will be printed.
+ You can suppress some less important warning messages by use of
+  MSGLMT=BRIEF or UNREF (in config file or in the input data).
+  
+ 3 PARAM(s) were set:
+    POST,-1
+    CHECKEL,NO
+    XPOST,YES
+  
+ NOTE # 1929
+ Created RAM scratch area: total size 200 MB.
+  
+  
+  
+ *** WARNING # 2020
+ PBUSH,1000000 has large stiffness value (component(1)=1.7e+08).
+  
+ PBUSH 1000000 had 3 large stiffness values:
+           large:     large:     large:
+ ... "K"      17+7       17+7       17+7       17+7       17+7       17+7
+  
+ *** WARNING # 1528
+ for material id = 1 referenced from property id = 2.
+ Zero value of G calculated from E and Nu for MAT1 referenced from PSHELL MID3.
+ This will be interpreted as no transverse shear deformation.
+ 
+
+************************************************************************
+
+OPTIMIZATION FILE AND PARAMETER INFORMATION :
+---------------------------------------------
+
+  FEM model file               : 
+     NACA_realLoads_fix2_noDummyRotSPC_stiffPBUSH.fem
+  Output files prefix          : 
+     NACA_realLoads_fix2_noDummyRotSPC_stiffPBUSH
+  Model read from files:
+ (*1)	    NACA_realLoads_fix2_noDummyRotSPC_stiffPBUSH.fem
+
+************************************************************************
+
+ 
+
+************************************************************************
+
+FINITE ELEMENT MODEL DATA INFORMATION :
+---------------------------------------
+
+  Total # of Grids (Structural)        :      3525
+  Total # of Elements                  :      6052
+  Total # of Rigid Elements            :        20
+  Total # of Rigid Element Constraints :       120
+  Total # of Degrees of Freedom        :     20910
+  (Structural)
+  Total # of Non-zero Stiffness Terms  :    597345
+
+ 
+  Element Type Information
+  ------------------------
+
+   CBAR     Elements   :     2240
+   CQUAD4   Elements   :     3776     
+   CTRIA3   Elements   :       16     
+   CBUSH    Elements   :       20     
+
+  Load and Boundary Information
+  -----------------------------
+
+   LOAD and TEMP Sets:         2
+   SPC   Sets        :         1
+
+  Material and Property Information
+  ---------------------------------
+
+   PBAR   Cards      :         1
+   PSHELL Cards      :         1
+   PBUSH  Cards      :         1
+   MAT1   Cards      :         1
+
+************************************************************************
+
+ 
+
+************************************************************************
+
+OPTIMIZATION PROBLEM PARAMETERS :
+---------------------------------
+
+ NO DESIGN MATERIAL OR DESIGN VARIABLES FOUND  : ANALYSIS ONLY
+
+   ------------------------
+   Static Subcase Summary :
+   ------------------------
+
+   ----------   --------  -------  --------------------- 
+   Subcase ID    SPC ID   LOAD ID  Preloading Subcase ID
+   ----------   --------  -------  --------------------- 
+       10            1         10
+       20            1         20
+   ----------   --------  -------  --------------------- 
+
+   Run Type                        :   Analysis Only (No design elements)
+   Run at location                 : y:/profiles/Desktop/fem_run_package/NACA/
+   Scratch file directory          : y:/profiles/Desktop/fem_run_package/NACA/
+                                     Free space:   105.867 GB
+   Number of CPU processors        :          1
+
+
+************************************************************************
+
+ 
+
+************************************************************************
+
+MEMORY ESTIMATION INFORMATION :
+-------------------------------
+
+ Solver Type is:  Sparse-Matrix Solver
+                  Direct Method
+ 
+ Memory (RAM) Allocated in Preprocessor                  :     800 MB
+   In addition a ramdisk area was allocated in memory    :     200 MB
+ Estimated Memory (RAM) for Out of Core Solution         :      50 MB
+ Estimated Memory (RAM) for In-Core Solution             :      93 MB
+ 
+ MUMPS Solver will Run with In-Core Solution.
+ (Note: The Minimum Memory Requirement is limited by Assembly Module.)       
+ 
+DISK SPACE ESTIMATION INFORMATION :
+-----------------------------------
+
+ Estimated Disk Space for Output Data Files              :       9 MB
+ Estimated Scratch Disk Space for In-Core Solution       :      18 MB
+ Estimated Scratch Disk Space for Out of Core Solution   :      51 MB
+
+************************************************************************
+
+
+BEGINNING ANALYSIS SOLUTION ....
+
+
+************************************************************************
+
+ANALYSIS RESULTS :
+------------------
+
+  
+ITERATION   0
+  
+ *** INFORMATION # 3454
+ MPC, RBE# (and other rigids) and JOINTG constraints for
+ subcase 10 will be enforced with lagrange multipliers.
+  
+ (Scratch disk space usage for starting iteration = 18 MB)
+
+Subcase:      10
+--------------------------------------------------------------------------
+ Label     x-force    y-force    z-force   x-moment   y-moment   z-moment 
+--------------------------------------------------------------------------
+Sum-App.  0.000E+00  0.000E+00  8.851E+04  5.296E+05 -2.749E+07  0.000E+00
+Sum-SPCF -1.306E-07 -1.946E-06 -8.851E+04 -5.296E+05  2.749E+07 -3.801E-04
+--------------------------------------------------------------------------
+
+Subcase:      20
+--------------------------------------------------------------------------
+ Label     x-force    y-force    z-force   x-moment   y-moment   z-moment 
+--------------------------------------------------------------------------
+Sum-App.  0.000E+00  0.000E+00 -4.868E+04 -2.913E+05  1.512E+07  0.000E+00
+Sum-SPCF  7.095E-08  1.070E-06  4.868E+04  2.913E+05 -1.512E+07  2.091E-04
+--------------------------------------------------------------------------
+Notes: 1. All applied and SPC forces are transferred to
+          the origin of the basic coordinate system,
+          so that the applied and SPC loads can match.
+       2. If spring elements and/or MPCs exist in the model,
+          total applied loads may not match total SPC loads.
+       3. If axisymmetric elements are present in the model,
+          the total x-force and y-force and all the total
+          moments are set to zero, according to principles
+          of axisymmetric analysis.
+       4. If CGAP/CGAPG elements are used in large
+          displacement analysis, total applied moments
+          may not match total SPC moments.
+       5. If periodic boundary conditions exist in the model,
+          total applied loads may not match total SPC loads.
+       6. If gasket elements with thickness-direction
+          behaviour only exist in the model, total applied
+          loads may not match total SPC loads.
+
+(Running in-core solution)
+
+Volume                              =  1.82030E+04   Mass     =  0.00000E+00
+
+ Subcase   Compliance     Epsilon
+      10  1.920252E+06  5.299491E-10
+      20  5.808764E+05 -2.317940E-10
+
+Note : Epsilon = Residual Strain Energy Ratio.
+
+
+************************************************************************
+  
+ ANALYSIS COMPLETED.
+  
+
+************************************************************************
+
+RESOURCE USAGE INFORMATION
+--------------------------
+
+ MAXIMUM MEMORY USED                                       869 MB
+   INCLUDING MEMORY FOR MUMPS                               69 MB
+   IN ADDITION     16 MB MEMORY WAS ALLOCATED FOR TEMPORARY USE
+   IN ADDITION    200 MB RAMDISK AREA WAS ALLOCATED IN MEMORY
+ MAXIMUM DISK SPACE USED                                    15 MB
+   INCLUDING DISK SPACE FOR MUMPS                           14 MB
+
+************************************************************************
+
+
+************************************************************************
+
+COMPUTE TIME INFORMATION
+------------------------
+
+ EXECUTION STARTED                         Thu Apr 09 13:51:37 2026    
+ EXECUTION COMPLETED                       Thu Apr 09 13:51:41 2026    
+ ELAPSED TIME                                         00:00:04
+ CPU TIME                                             00:00:05
+
+************************************************************************
+
+  
+                        ***** END OF REPORT *****
+  
+ For Useful OptiStruct Tips and Tricks, go to the URL:
+ http://www.altairhyperworks.com/tips.aspx

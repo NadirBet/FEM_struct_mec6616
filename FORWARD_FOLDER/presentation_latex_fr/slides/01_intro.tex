@@ -1,0 +1,340 @@
+% =============================================================================
+% SECTION 1 - INTRODUCTION
+% =============================================================================
+
+% ---- TITLE ------------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{speakerframe}{Diapositive de titre}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Cette présentation compare les charges internes extraites par MEF aux
+        prédictions analytiques de type devoir pour une famille de configurations
+        de wingbox à WS = 200. L'objectif n'est pas seulement de montrer si les
+        courbes coïncident, mais d'expliquer quand elles doivent coïncider,
+        quand elles doivent diverger, et ce que la physique sous-jacente dit
+        dans chaque cas.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Cinq configurations
+          \item SC10 et SC20
+          \item Référence MEF corrigée à charge complète
+        \end{itemize}
+      }
+      \transitionblock{Passer à la diapositive de portée pour expliciter clairement l'objectif de l'exposé.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- SCOPE ------------------------------------------------------------------
+\begin{frame}{Ce que couvre cette présentation}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.56\textwidth}
+      \begin{block}{Portée de l'étude}
+        \small
+        \begin{itemize}
+          \item Comparaison des charges internes à WS = 200
+          \item Cinq géométries de wingbox de complexité croissante
+          \item Deux sous-cas de charge : SC10 et SC20
+          \item Une référence MEF corrigée utilisée dans tous les résultats principaux
+        \end{itemize}
+      \end{block}
+
+      \keytakeaway{La présentation porte sur une comparaison validée, pas seulement sur des pourcentages d'erreur.}
+    \column{0.40\textwidth}
+      \begin{block}{Questions principales}
+        \small
+        \begin{itemize}
+          \item Comment le devoir a-t-il été construit ?
+          \item Pourquoi HW1 fonctionne-t-il aussi bien ?
+          \item Pourquoi HW2 est-il plus sensible à la géométrie ?
+          \item Où se situe la limite de méthode pour NACA ?
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Livrable final}
+        \small
+        Une démarche défendable pour comparer les charges internes MEF et analytiques.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Ce que couvre cette présentation}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Présenter l'exposé comme une comparaison entre deux niveaux de
+        modélisation : l'extraction détaillée par MEF et la construction
+        analytique type devoir. Insister sur le fait que le corps principal
+        utilise directement la référence MEF corrigée, afin que le public se
+        concentre sur la physique de la comparaison plutôt que sur l'historique
+        du débogage.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Même station : WS = 200
+          \item Même référence de charge corrigée
+          \item La physique du devoir est un thème central
+        \end{itemize}
+      }
+      \transitionblock{Montrer ensuite les cinq configurations pour installer visuellement la famille de géométries.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- CONFIGURATIONS ---------------------------------------------------------
+\begin{frame}{Cinq configurations à WS = 200}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.62\textwidth}
+      \begin{tabular}{cc}
+        \safeincludegraphics[width=0.46\linewidth]{square_with_moments_package/with_moments/plots/ws200_section_map.png} &
+        \safeincludegraphics[width=0.46\linewidth]{tapered0_package/with_moments/plots/ws200_section_map.png} \\[-2pt]
+        {\scriptsize SQUARED} & {\scriptsize TAPERED0} \\[6pt]
+        \safeincludegraphics[width=0.46\linewidth]{tapered1_package/with_moments/plots/ws200_section_map.png} &
+        \safeincludegraphics[width=0.46\linewidth]{tapered2_package/with_moments/plots/ws200_section_map.png} \\[-2pt]
+        {\scriptsize TAPERED1} & {\scriptsize TAPERED2} \\
+      \end{tabular}
+    \column{0.36\textwidth}
+      \safeincludegraphics[width=\linewidth]{naca_package/case_studies/02_cut_mesh_centroid_3pct/plots/ws200_section_map.png}
+      \vspace{0.35em}
+      {\scriptsize NACA 1410}
+
+      \vspace{0.55em}
+      \begin{block}{Groupes de configurations}
+        \small
+        \begin{itemize}
+          \item SQ, T0, T1 : même section locale
+          \item T2 : hauteur de section réduite
+          \item NACA : section courbe et asymétrique
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Cinq configurations à WS = 200}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Aller du plus simple au plus complexe. Square est la référence.
+        Tapered0 et Tapered1 conservent la même section locale à WS = 200 que
+        Square, ce qui isole les effets d'organisation spanwise. Tapered2
+        modifie la section locale en réduisant la hauteur. NACA change
+        complètement de classe de section en introduisant courbure, asymétrie
+        et décalage du centre de gravité.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Famille à section identique
+          \item Famille à hauteur variable
+          \item Famille à section courbe
+        \end{itemize}
+      }
+      \transitionblock{Montrer ensuite la configuration MEF corrigée sur laquelle reposent toutes les comparaisons suivantes.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- FEM SETUP --------------------------------------------------------------
+\begin{frame}{Configuration structurelle et de chargement MEF corrigée}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.50\textwidth}
+      \begin{block}{Modèle structurel}
+        \small
+        \begin{itemize}
+          \item Peaux et âmes de longeron en CQUAD4
+          \item Lisses et semelles en CBAR
+          \item Répartition de charge par RBE3
+          \item Introduction de charge via CBUSH
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Chemin de charge utilisé dans les résultats finaux}
+        \small
+        \[
+          \text{FORCE / MOMENT}
+          \rightarrow
+          \text{nœud de charge}
+          \rightarrow
+          \text{CBUSH}
+        \]
+        \[
+          \rightarrow
+          \text{RBE3}
+          \rightarrow
+          \text{structure}
+        \]
+        La rigidité rotationnelle du PBUSH est suffisamment élevée pour
+        transmettre les moments aérodynamiques appliqués dans le wingbox.
+      \end{block}
+    \column{0.46\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/applied_loads.png}
+      \figurecaptionline{Programme de chargement appliqué dans les calculs MEF finaux}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Configuration structurelle et de chargement MEF corrigée}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Garder cette diapositive centrée uniquement sur la configuration finale
+        corrigée. Le public doit connaître les ingrédients structurels et,
+        surtout, le chemin de charge utilisé dans la comparaison finale. Le
+        point pratique essentiel est que les moments aérodynamiques appliqués
+        sont bien transmis à la structure et font partie de la référence MEF.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item La référence MEF finale est la version corrigée
+          \item Le chargement complet force plus moment atteint la structure
+          \item C'est la base MEF de toutes les comparaisons principales
+        \end{itemize}
+      }
+      \transitionblock{Utiliser la diapositive suivante pour montrer la vérification directe du transfert des moments avant de passer à l'extraction à WS = 200.}
+  \end{columns}
+\end{speakerframe}
+
+\begin{frame}{Vérification du transfert des moments dans la MEF corrigée}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.38\textwidth}
+      \begin{block}{Ce que vérifie ce graphique}
+        \small
+        \begin{itemize}
+          \item Moments de réaction CBUSH non nuls
+          \item Bon chemin de charge en rotation
+          \item Confirmation directe que les moments appliqués atteignent la structure
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Pourquoi le montrer tôt}
+        \small
+        Le reste de la présentation compare le devoir à une référence MEF
+        corrigée. Ce graphique est l'une des vérifications directes derrière
+        cette affirmation.
+      \end{block}
+    \column{0.58\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/loadnode_bush_moments.png}
+      \figurecaptionline{Des réactions CBUSH non nulles confirment la transmission des moments}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Vérification du transfert des moments dans la MEF corrigée}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Garder cette diapositive brève et pratique. Il ne s'agit pas de rouvrir
+        l'historique du débogage, mais simplement de montrer l'une des
+        vérifications directes qui soutiennent la référence MEF corrigée utilisée
+        dans tout l'exposé.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Les réactions de moment sont présentes
+          \item La validation du chemin de charge est visible
+          \item Transition sûre vers les diapositives d'extraction
+        \end{itemize}
+      }
+      \transitionblock{Montrer maintenant comment les sorties solveur ont été transformées en données comparables à WS = 200.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- BAR EXTRACTION ---------------------------------------------------------
+\begin{frame}{Extraction MEF pour la comparaison HW1}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.42\textwidth}
+      \begin{block}{Logique de coupe des efforts dans les barres}
+        \small
+        \begin{enumerate}
+          \item Lecture de la sortie \texttt{.endl} des efforts aux extrémités des barres
+          \item Conservation des éléments qui traversent la coupe WS = 200
+          \item Somme des contributions aux coins pour retrouver l'effort net de boom
+          \item Comparaison des 26 efforts extraits aux 26 efforts HW1
+        \end{enumerate}
+      \end{block}
+
+      \begin{block}{Pourquoi c'est important}
+        \small
+        Le devoir et la MEF ne sont comparables que si la définition de la coupe
+        et la sommation des nœuds sont physiquement cohérentes.
+      \end{block}
+    \column{0.54\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/ws200_stringer_forces.png}
+      \figurecaptionline{Carte des efforts axiaux extraits à WS = 200 utilisée pour HW1}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Extraction MEF pour la comparaison HW1}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Expliquer que HW1 se compare à une coupe structurelle, pas à une sortie
+        solveur brute prise sans précaution. Pour les efforts dans les barres,
+        les détails cruciaux sont la définition de la coupe à WS = 200 et la
+        sommation aux nœuds d'angle. C'est à ce stade que la partie MEF devient
+        un jeu propre de 26 efforts de boom, légitimement comparable au modèle
+        analytique.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item De ENDL à une table d'efforts de boom
+          \item Le traitement des coins est essentiel
+          \item L'extraction fait partie de la modélisation
+        \end{itemize}
+      }
+      \transitionblock{Montrer ensuite l'extraction du cisaillement de coque, qui sert de base MEF à la comparaison HW2.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- SHEAR EXTRACTION -------------------------------------------------------
+\begin{frame}{Extraction MEF pour la comparaison HW2}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.42\textwidth}
+      \begin{block}{Logique d'extraction du cisaillement de coque}
+        \small
+        \begin{enumerate}
+          \item Lecture de la sortie de cisaillement de coque \texttt{.elsh}
+          \item Sélection des éléments proches de WS = 200
+          \item Conservation des seuls éléments appartenant réellement aux parois
+          \item Regroupement par peau supérieure, peau inférieure, longeron avant, longeron arrière
+        \end{enumerate}
+      \end{block}
+
+      \begin{block}{Pourquoi le filtrage est essentiel}
+        \small
+        Les nervures et éléments de coin doivent être exclus, sinon les moyennes
+        de flux de cisaillement par paroi deviennent trompeuses.
+      \end{block}
+    \column{0.54\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/ws200_shear_flow.png}
+      \figurecaptionline{Carte du cisaillement de coque à WS = 200 utilisée pour HW2}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Extraction MEF pour la comparaison HW2}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Pour le flux de cisaillement, le problème d'extraction est différent.
+        Le champ dans les coques est déjà distribué ; l'enjeu principal n'est
+        donc pas de couper des barres, mais d'identifier correctement les
+        éléments de paroi. C'est pour cela que le filtrage compte autant dans
+        la comparaison HW2. Une fois fait, les données MEF deviennent une
+        référence de flux de cisaillement groupée par paroi.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item De ELSH à un flux de cisaillement groupé par paroi
+          \item Le filtrage des parois est la décision d'extraction clé
+          \item Le cisaillement MEF est comparé groupe par groupe à HW2
+        \end{itemize}
+      }
+      \transitionblock{Passer maintenant à la construction du devoir lui-même et expliquer comment les modèles analytiques ont été bâtis.}
+  \end{columns}
+\end{speakerframe}

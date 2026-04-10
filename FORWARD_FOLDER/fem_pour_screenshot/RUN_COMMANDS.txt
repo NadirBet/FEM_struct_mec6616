@@ -1,0 +1,25 @@
+Run from inside each folder with:
+
+SQUARED
+cd /d "%~dp0SQUARED"
+RunOpti.bat wingBox_Squared_realLoads_v3.fem
+
+TAPERED0
+cd /d "%~dp0TAPERED0"
+RunOpti.bat WingBox_Tapered0_realLoads.fem
+
+TAPERED1
+cd /d "%~dp0TAPERED1"
+RunOpti.bat Tapered1_realLoads.fem
+
+TAPERED2 with dummy rotational SPC
+cd /d "%~dp0TAPERED2"
+RunOpti.bat WingBox_Tapered2_realLoads_v7_withDummyRotSPC.fem
+
+TAPERED2 without dummy rotational SPC
+cd /d "%~dp0TAPERED2"
+RunOpti.bat WingBox_Tapered2_realLoads_v7_noDummyRotSPC.fem
+
+NACA
+cd /d "%~dp0NACA"
+RunOpti.bat NACA_realLoads_fix2_noDummyRotSPC_stiffPBUSH.fem

@@ -1,0 +1,121 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{ragged2e}
+\usepackage{siunitx}
+\usepackage{appendixnumberbeamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize item}{\color{accent}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{accent}\scriptsize$\bullet$}
+
+\definecolor{navy}{RGB}{16,43,73}
+\definecolor{accent}{RGB}{198,86,38}
+\definecolor{softblue}{RGB}{223,234,247}
+\definecolor{softgray}{RGB}{240,242,245}
+\definecolor{goodgreen}{RGB}{38,118,71}
+\definecolor{softnote}{RGB}{252,247,236}
+
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{frametitle}{fg=navy,bg=softblue}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{bg=softgray}
+\setbeamercolor{footline}{fg=navy,bg=softgray}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{title}{series=\bfseries,size=\Large}
+\uselanguage{French}
+\languagepath{French}
+\deftranslation[to=French]{Appendix}{Annexe}
+
+\newcommand{\femroot}{..}
+\newcommand{\altfemroot}{../../FEM}
+\newcommand{\safeincludegraphics}[2][]{%
+  \IfFileExists{\femroot/#2}{%
+    \includegraphics[#1]{\femroot/#2}%
+  }{%
+    \IfFileExists{\altfemroot/#2}{%
+      \includegraphics[#1]{\altfemroot/#2}%
+    }{%
+      \fbox{%
+        \parbox[c][0.24\textheight][c]{0.88\linewidth}{%
+          \centering\footnotesize Figure manquante\\[0.5ex]\texttt{\detokenize{#2}}%
+        }%
+      }%
+    }%
+  }%
+}
+
+\newcommand{\figurecaptionline}[1]{%
+  {\tiny\color{gray!80}{#1}}%
+}
+
+\newcommand{\keytakeaway}[1]{%
+  \begin{block}{Idée clé}
+  \small #1
+  \end{block}
+}
+
+\newcommand{\slidesection}[2]{%
+  \begin{frame}[plain]
+    \vfill
+    {\color{navy}\Huge\bfseries #1\par}
+    \vspace{0.6em}
+    {\large #2\par}
+    \vfill
+  \end{frame}
+}
+
+\newenvironment{speakerframe}[1]{%
+  \setbeamercolor{block title}{fg=white,bg=accent}%
+  \setbeamercolor{block body}{bg=softnote}%
+  \begin{frame}[t]{Guide oral : #1}
+  \footnotesize
+}{%
+  \end{frame}
+  \setbeamercolor{block title}{fg=white,bg=navy}%
+  \setbeamercolor{block body}{bg=softgray}%
+}
+
+\newcommand{\sayblock}[1]{%
+  \begin{block}{À dire}
+  #1
+  \end{block}
+}
+
+\newcommand{\focusblock}[1]{%
+  \begin{block}{Points critiques}
+  #1
+  \end{block}
+}
+
+\newcommand{\dontforgetblock}[1]{%
+  \begin{block}{À ne pas oublier}
+  #1
+  \end{block}
+}
+
+\newcommand{\transitionblock}[1]{%
+  \begin{block}{Transition}
+  #1
+  \end{block}
+}
+
+\sisetup{
+  group-separator = {,},
+  group-minimum-digits = 4,
+  table-number-alignment = center,
+  round-mode = places,
+  round-precision = 2
+}

@@ -1,0 +1,611 @@
+% =============================================================================
+% SECTION 2 - HOMEWORK PHYSICS AND CONSTRUCTION
+% =============================================================================
+
+\slidesection{Construction du devoir}{Comment HW1 et HW2 ont été construits à partir de la géométrie du wingbox}
+
+% ---- HW1 OVERVIEW -----------------------------------------------------------
+\begin{frame}{Chaîne de construction de HW1}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.50\textwidth}
+      \begin{block}{Étape 1 : idéaliser la section}
+        \small
+        \begin{itemize}
+          \item Conserver les lisses et semelles comme booms discrets
+          \item Attribuer à chaque boom une aire de 1.0 in$^2$
+          \item Utiliser la géométrie à WS = 200 de la configuration choisie
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Étape 2 : construire les propriétés de section}
+        \small
+        \begin{itemize}
+          \item Calculer la position du centre de gravité
+          \item Calculer $I_y$, $I_z$ et, si nécessaire, $I_{yz}$
+          \item Exprimer les coordonnées par rapport au centroïde de section
+        \end{itemize}
+      \end{block}
+    \column{0.46\textwidth}
+      \begin{block}{Étape 3 : construire le moment fléchissant appliqué}
+        \small
+        \[
+          M_y(200)=
+          \sum F_{z,j}(x_j-200)+
+          \sum M_{y,j}
+        \]
+        en utilisant toutes les charges situées en dehors de la station.
+      \end{block}
+
+      \begin{block}{Étape 4 : retrouver les efforts dans les booms}
+        \small
+        \begin{itemize}
+          \item Calculer la contrainte de boom à partir de la relation de flexion
+          \item Multiplier par l'aire de boom
+          \item Comparer aux efforts de boom extraits de la MEF
+        \end{itemize}
+      \end{block}
+
+      \keytakeaway{HW1 est d'abord une construction géométrique, ensuite une formule.}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Chaîne de construction de HW1}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Présenter HW1 comme une démarche de construction, et non comme une
+        formule isolée. Le public doit comprendre que la prédiction des efforts
+        dépend de quatre étapes : choisir les booms, construire les propriétés
+        de section, calculer le moment fléchissant à WS = 200 à partir du
+        chargement extérieur à la station, puis convertir la contrainte de
+        flexion en effort de boom.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item La géométrie fait partie de la méthode
+          \item La construction des charges fait partie de la méthode
+          \item La formule n'est valable qu'une fois ces deux points justes
+        \end{itemize}
+      }
+      \transitionblock{Montrer maintenant quelles propriétés de section ont été utilisées et pourquoi NACA a demandé une attention supplémentaire.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- HW1 SECTION PROPERTIES -------------------------------------------------
+\begin{frame}{Propriétés de section et traitement géométrique pour HW1}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Famille rectangulaire}
+        \small
+        \begin{itemize}
+          \item Square, Tapered0, Tapered1 : $I_y = 2600$ in$^4$
+          \item Tapered2 : $I_y = 1462.5$ in$^4$
+          \item Traitement de section symétrique : $I_{yz}=0$, $\bar z = 0$
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Famille NACA}
+        \small
+        \begin{itemize}
+          \item Coordonnées de boom dérivées du maillage à WS = 200
+          \item $\bar z = -1.062$ in
+          \item $I_y = 770.7$ in$^4$, $I_z = 9100$ in$^4$, $I_{yz}=31.7$ in$^4$
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Pourquoi NACA a modifié le devoir}
+        \small
+        La section NACA ne peut pas être traitée comme si son centre de gravité
+        se trouvait à mi-hauteur géométrique. Les bras de levier en flexion ont
+        dû être corrigés à partir de la géométrie réelle du maillage.
+      \end{block}
+    \column{0.48\textwidth}
+      \safeincludegraphics[width=\linewidth]{naca_package/case_studies/02_cut_mesh_centroid_3pct/plots/naca_cut_mesh_centroid_summary.png}
+      \figurecaptionline{Disposition des booms à WS = 200 dérivée du maillage et correction du centroïde pour NACA}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Propriétés de section et traitement géométrique pour HW1}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        C'est ici qu'il faut rendre explicite la logique géométrique. Pour les
+        cas rectangulaires, la section reste symétrique et le traitement du
+        devoir demeure simple. Pour NACA, la section est asymétrique ; le
+        centroïde, les bras de levier et les inerties changent donc tous. Voilà
+        pourquoi NACA a nécessité une construction corrigée du devoir, et non
+        pas simplement la formule rectangulaire appliquée à une image courbe.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Les cas rectangulaires restent symétriques
+          \item NACA a exigé des coordonnées dérivées du maillage
+          \item La correction du centroïde est une correction physique
+        \end{itemize}
+      }
+      \transitionblock{Une fois la section construite, montrer les équations HW1 et le résultat de comparaison.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- HW1 FORMULAS -----------------------------------------------------------
+\begin{frame}{Physique de HW1 : du moment fléchissant à l'effort de boom}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.50\textwidth}
+      \begin{block}{Cas rectangulaires}
+        \small
+        \[
+          \sigma_i = -\frac{M_y z_i}{I_y},
+          \qquad
+          P_i = A_i \sigma_i
+        \]
+      \end{block}
+
+      \begin{block}{Cas NACA}
+        \small
+        \[
+          \sigma_i =
+          -\frac{M_z I_y - M_y I_{yz}}{D}\,y_i
+          -\frac{M_y I_z - M_z I_{yz}}{D}\,z_i
+        \]
+        \[
+          D = I_y I_z - I_{yz}^{\,2}
+        \]
+      \end{block}
+    \column{0.46\textwidth}
+      \begin{block}{Interprétation physique}
+        \small
+        \begin{itemize}
+          \item Plus la distance au centroïde est grande, plus l'effort de boom est élevé
+          \item Plus $I_y$ est petit, plus l'effort est élevé à moment égal
+          \item NACA demande des coordonnées référencées au centroïde et la forme complète asymétrique
+        \end{itemize}
+      \end{block}
+
+      \keytakeaway{Le devoir prédit les efforts à partir de la géométrie de section et du moment fléchissant, pas en ajustant les données MEF.}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Physique de HW1 : du moment fléchissant à l'effort de boom}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Utiliser cette diapositive pour expliquer la physique réelle de HW1.
+        L'effort de boom n'est pas arbitraire ; il découle directement du
+        moment de flexion, de la rigidité de section et de la distance du boom
+        au centroïde. C'est aussi un bon moment pour souligner que NACA a été
+        traité avec la bonne formulation asymétrique parce que la géométrie
+        l'exigeait, et non parce qu'on cherchait à rapprocher artificiellement
+        le résultat de la MEF.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item La géométrie pilote la forme des efforts
+          \item Une inertie plus faible implique une réponse plus forte
+          \item NACA exige la relation complète asymétrique
+        \end{itemize}
+      }
+      \transitionblock{Montrer maintenant les résultats HW1 réels et la qualité de la construction finale.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- HW1 RESULTS ------------------------------------------------------------
+\begin{frame}{Résultats HW1 à WS = 200}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.36\textwidth}
+      \begin{block}{Précision validée de HW1}
+        \small
+        \begin{tabular}{lc}
+          \toprule
+          Modèle & MAPE HW1 \\
+          \midrule
+          SQUARED  & 3.93\% \\
+          TAPERED0 & 4.30\% \\
+          TAPERED1 & 3.51\% \\
+          TAPERED2 & 3.83\% \\
+          NACA     & 3.02\% \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+
+      \begin{block}{Lecture principale}
+        \small
+        \begin{itemize}
+          \item HW1 reste performant sur tous les cas corrigés
+          \item NACA fonctionne bien après correction géométrique
+          \item Le message principal de HW1 est sa robustesse
+        \end{itemize}
+      \end{block}
+    \column{0.60\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/ws200_sc10_with_moments.png}
+      \figurecaptionline{Comparaison HW1 représentative : répartition des efforts axiaux de Square en SC10}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Résultats HW1 à WS = 200}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        C'est le principal résultat analytique positif du projet. Une fois le
+        devoir construit à partir de la bonne géométrie et du bon chargement,
+        HW1 reste dans une plage de 3 à 5 \% sur l'ensemble de la famille. Le
+        point particulièrement important est que NACA tombe aussi dans cette
+        plage dès lors que la section est correctement traitée.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item HW1 est constamment robuste
+          \item La correction géométrique compte plus que la complexité seule
+          \item MEF et devoir décrivent la même physique dominante de flexion
+        \end{itemize}
+      }
+      \transitionblock{Après la flexion, passer au flux de cisaillement et expliquer pourquoi HW2 est construit autrement et plus sensible.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- HW2 WORKFLOW -----------------------------------------------------------
+\begin{frame}{Chaîne de construction de HW2}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.50\textwidth}
+      \begin{block}{Étape 1 : construire $\Delta P$ à partir de HW1}
+        \small
+        \[
+          \Delta P_i = P_i(x) - P_i(x+\Delta x)
+        \]
+        Le modèle de flux de cisaillement part des différences d'effort de boom
+        entre stations voisines.
+      \end{block}
+
+      \begin{block}{Étape 2 : accumuler le flux de section ouverte}
+        \small
+        \[
+          q_{\mathrm{open}}(n)=
+          q_{\mathrm{open}}(n-1)+
+          \frac{\Delta P_n}{\Delta x}
+        \]
+        en partant d'une coupe choisie et en parcourant le périmètre.
+      \end{block}
+    \column{0.46\textwidth}
+      \begin{block}{Étape 3 : refermer la cellule}
+        \small
+        \[
+          q_0 = -\frac{\oint (q_{\mathrm{open}}/t)\,ds}{\oint (ds/t)}
+        \]
+        \[
+          q_{\mathrm{torque}} = \frac{T}{2A_{\mathrm{cell}}}
+        \]
+      \end{block}
+
+      \begin{block}{Étape 4 : comparer à la MEF}
+        \small
+        Regrouper le flux de cisaillement analytique final par paroi et le
+        comparer à l'extraction groupée du cisaillement de coque MEF à WS = 200.
+      \end{block}
+    \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Chaîne de construction de HW2}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Présenter HW2 comme une construction bâtie au-dessus de HW1. D'abord,
+        les différences d'effort entre booms créent un flux de cisaillement de
+        section ouverte. Ensuite, la compatibilité de section fermée et le
+        couple restituent le flux final sur les parois. Il faut insister sur le
+        fait que HW2 hérite de la sensibilité à la fois de la géométrie et du
+        champ d'effort HW1 qui sert à le construire.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item HW2 est construit à partir de HW1
+          \item Flux ouvert plus fermeture plus couple
+          \item Plus sensible aux hypothèses que HW1
+        \end{itemize}
+      }
+      \transitionblock{Expliquer maintenant la physique du flux de cisaillement et pourquoi les différentes parois se comportent différemment.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- HW2 PANEL MAP ---------------------------------------------------------
+\begin{frame}{Convention de périmètre et signification des panneaux pour HW2}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.56\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/ws200_shear_box_with_moments.png}
+      \figurecaptionline{Square : représentation par paroi de HW2 à WS = 200}
+    \column{0.40\textwidth}
+      \begin{block}{Ordre de parcours du périmètre}
+        \small
+        En partant de la coupe, le devoir parcourt :
+        \begin{itemize}
+          \item le longeron avant
+          \item la peau supérieure
+          \item le longeron arrière
+          \item la peau inférieure
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Pourquoi cette diapositive est importante}
+        \small
+        HW2 ne compare pas une contrainte de coque point par point. Il compare
+        un flux de cisaillement construit panneau par panneau sur un périmètre
+        de cellule fermée supposé.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Convention de périmètre et signification des panneaux pour HW2}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Utiliser cette diapositive pour ralentir et expliquer ce que le modèle
+        HW2 compare réellement. Le modèle analytique parcourt un périmètre
+        idéalisé et affecte un flux de cisaillement de panneau à chaque paroi.
+        C'est pour cela que la comparaison a du sens pour la famille
+        rectangulaire et devient discutable dès que la forme réelle des parois
+        ne correspond plus à cette hypothèse de périmètre.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Modèle panneau par panneau, pas point par point
+          \item L'ordre du périmètre compte directement
+          \item Pont important entre construction et domaine de validité
+        \end{itemize}
+      }
+      \transitionblock{Montrer maintenant la physique du flux de cisaillement et expliquer pourquoi les différentes parois se comportent différemment.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- HW2 PHYSICS ------------------------------------------------------------
+\begin{frame}{Physique de HW2 : ce qui pilote le flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.54\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/hw2_panel_components_with_moments.png}
+      \figurecaptionline{Square : composantes section ouverte, fermeture et couple}
+    \column{0.42\textwidth}
+      \begin{block}{Lecture physique}
+        \small
+        \begin{itemize}
+          \item Les panneaux de peau sont souvent fortement influencés par la composante de couple
+          \item Les âmes de longeron sont plus sensibles à l'accumulation des écarts d'effort entre booms
+          \item La géométrie et l'ordre des panneaux influencent directement le résultat
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Pourquoi l'erreur varie selon la paroi}
+        \small
+        Les erreurs sur les longerons sont généralement plus grandes que sur les
+        peaux car l'accumulation sur section ouverte amplifie l'écart lorsqu'on
+        parcourt le périmètre.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Physique de HW2 : ce qui pilote le flux de cisaillement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        C'est ici qu'il faut interpréter HW2 physiquement et non seulement
+        mathématiquement. Expliquer que le flux de cisaillement total ne
+        provient pas d'un mécanisme unique : peaux et longerons peuvent être
+        dominés par des composantes différentes. La raison pour laquelle la
+        comparaison est souvent plus difficile sur les longerons est que
+        l'accumulation en section ouverte additionne progressivement les écarts
+        locaux d'effort entre booms.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Les différentes parois réagissent différemment
+          \item Couple et flux ouvert ne contribuent pas de la même façon
+          \item C'est pourquoi l'erreur HW2 groupée n'est pas uniforme
+        \end{itemize}
+      }
+      \transitionblock{Montrer maintenant les résultats globaux de HW2 et les cas où la méthode reste valable.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- HW2 RESULTS ------------------------------------------------------------
+\begin{frame}{Résultats HW2 à WS = 200}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.42\textwidth}
+      \begin{block}{Cas rectangulaires}
+        \small
+        \begin{tabular}{lc}
+          \toprule
+          Modèle & MAPE HW2 \\
+          \midrule
+          SQUARED  & 8.61\% \\
+          TAPERED0 & 6.60\% \\
+          TAPERED1 & 9.06\% \\
+          TAPERED2 & 11.27\% \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+
+      \begin{block}{Lecture principale}
+        \small
+        \begin{itemize}
+          \item Utilisable sur la famille rectangulaire
+          \item Plus sensible à la géométrie que HW1
+          \item Tapered2 est le cas valide le plus difficile
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{NACA}
+        \small
+        MAPE HW2 = 244.3\%. Il s'agit d'une limite de méthode.
+      \end{block}
+    \column{0.54\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/hw2_group_compare_with_moments.png}
+      \figurecaptionline{Square : comparaison groupée HW2 vs MEF}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Résultats HW2 à WS = 200}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Cette diapositive doit être plus prudente que celle des résultats HW1.
+        HW2 reste utile pour la famille rectangulaire, mais il est clairement
+        plus sensible à la géométrie. Le résultat NACA sert ici à définir
+        proprement la limite : le devoir basé sur un périmètre rectangulaire n'est
+        plus le bon modèle analytique pour cette géométrie.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item HW2 est utile, mais sous conditions
+          \item Les modèles rectangulaires restent dans une plage pratique
+          \item NACA définit la limite de la méthode
+        \end{itemize}
+      }
+      \transitionblock{Confirmer maintenant que la réponse globale en envergure est cohérente avant de passer à l'interprétation modèle par modèle.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- GLOBAL CHECKS ----------------------------------------------------------
+\begin{frame}{Vérifications globales des efforts le long de l'envergure}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.48\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/spanwise_bar_forces.png}
+      \figurecaptionline{Square : évolution spanwise des efforts dans les barres}
+    \column{0.48\textwidth}
+      \safeincludegraphics[width=\linewidth]{tapered2_package/with_moments/plots/spanwise_bar_forces.png}
+      \figurecaptionline{Tapered2 : évolution spanwise des efforts dans les barres}
+  \end{columns}
+
+  \vspace{0.45em}
+  \begin{block}{Ce qui doit paraître correct}
+    \small
+    \begin{itemize}
+      \item Croissance régulière du saumon vers l'emplanture
+      \item Inversion correcte entre SC10 et SC20
+      \item Pas de pathologie brutale d'une station à l'autre
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{speakerframe}{Vérifications globales des efforts le long de l'envergure}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Utiliser cette diapositive comme vérification de cohérence du champ
+        d'effort. Les comparaisons locales à WS = 200 n'ont de sens que si la
+        réponse globale en charges internes le long de l'envergure est lisse et
+        physiquement crédible. L'idée n'est pas la forme exacte de chaque
+        courbe, mais le fait que la MEF corrigée se comporte comme un wingbox
+        encastré sain, et non comme un modèle numériquement suspect.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Le champ d'effort en envergure paraît sain
+          \item La référence corrigée est globalement crédible
+          \item Cela soutient les comparaisons locales ultérieures
+        \end{itemize}
+      }
+      \transitionblock{Montrer ensuite le déplacement, qui donne la même vérification globale du point de vue cinématique.}
+  \end{columns}
+\end{speakerframe}
+
+\begin{frame}{Interprétation globale des efforts le long de l'envergure}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \begin{block}{Pourquoi comparer Square et Tapered2 ici}
+        \small
+        Ils encadrent la famille rectangulaire :
+        \begin{itemize}
+          \item Square montre la tendance de référence la plus propre
+          \item Tapered2 montre la réponse rectangulaire valide la plus marquée
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Signification}
+        \small
+        Si les deux tendances restent lisses et cohérentes en signe, alors les
+        comparaisons ultérieures à WS = 200 reposent sur une MEF corrigée
+        globalement crédible.
+      \end{block}
+    \column{0.38\textwidth}
+      \begin{block}{Ce qui doit paraître correct}
+        \small
+        \begin{itemize}
+          \item Même forme qualitative
+          \item Amplitude différente car la rigidité de section diffère
+          \item Pas d'anomalie globale avant la comparaison locale
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Interprétation globale des efforts le long de l'envergure}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Cette diapositive transforme les courbes en lecture d'ingénierie
+        rapide. Square et Tapered2 suffisent pour montrer que le champ d'effort
+        corrigé est globalement bien comporté à la fois pour le cas doux et
+        pour le cas rectangulaire valide le plus exigeant.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Deux références représentatives en envergure
+          \item La régularité compte plus que la forme exacte
+          \item Dernier pont avant les graphes locaux
+        \end{itemize}
+      }
+      \transitionblock{Montrer ensuite le déplacement, qui donne la même vérification globale du point de vue cinématique.}
+  \end{columns}
+\end{speakerframe}
+
+\begin{frame}{Vérification globale des déplacements}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \safeincludegraphics[width=\linewidth]{square_with_moments_package/with_moments/plots/spanwise_displacement_probes.png}
+      \figurecaptionline{Square : sondes de déplacement}
+    \column{0.38\textwidth}
+      \begin{block}{Ce qui doit paraître correct}
+        \small
+        \begin{itemize}
+          \item Tendance de déplacement de type console
+          \item Évolution régulière de l'emplanture au saumon
+          \item Pas de discontinuité due au transfert de charge corrigé
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Signification}
+        \small
+        Le champ de déplacement apporte une seconde confirmation globale que le
+        cas de charge corrigé et le chemin de rigidité se comportent de manière
+        cohérente.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Vérification globale des déplacements}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Garder cette diapositive courte. Son rôle est de rassurer le public sur
+        le fait que la cinématique globale raconte la même histoire que les
+        charges. Une évolution régulière des déplacements signifie que la
+        configuration corrigée produit non seulement des charges internes
+        plausibles, mais aussi une déformée globale cohérente.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item La déformation globale paraît saine
+          \item La cinématique soutient les comparaisons locales d'effort
+          \item Bonne transition vers la partie modèle par modèle
+        \end{itemize}
+      }
+      \transitionblock{Passer maintenant aux résultats modèle par modèle, en séparant les efforts axiaux du comportement en flux de cisaillement.}
+  \end{columns}
+\end{speakerframe}

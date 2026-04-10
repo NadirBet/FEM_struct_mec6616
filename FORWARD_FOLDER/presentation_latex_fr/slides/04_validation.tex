@@ -1,0 +1,336 @@
+% =============================================================================
+% SECTION 4 - VALIDATION AND CONCLUSIONS
+% =============================================================================
+
+\slidesection{Validation et conclusions}{Pourquoi la comparaison finale est défendable}
+
+% ---- LIMITS -----------------------------------------------------------------
+\begin{frame}{Limites de méthode et domaine d'application}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.48\textwidth}
+      \begin{block}{La MEF doit elle aussi être validée}
+        \small
+        \begin{itemize}
+          \item L'introduction des charges doit correspondre au problème physique
+          \item Les décisions de post-traitement affectent les grandeurs extraites
+          \item L'accord ne peut pas être jugé sur les seuls graphiques
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Le devoir garde des limites}
+        \small
+        \begin{itemize}
+          \item HW1 néglige une partie de la contrainte directe continue dans les peaux
+          \item HW2 dépend de la forme de la section et des hypothèses de périmètre
+          \item Courbure et taper influencent le domaine utile
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Ce que montre ce projet}
+        \small
+        \begin{itemize}
+          \item HW1 est un très bon outil de validation si la géométrie est bien construite
+          \item HW2 reste utile pour la famille rectangulaire
+          \item MEF et devoir sont les plus puissants lorsqu'ils sont utilisés ensemble
+        \end{itemize}
+      \end{block}
+
+      \keytakeaway{Le projet n'a pas prouvé qu'une méthode est toujours meilleure. Il a défini où chacune est digne de confiance.}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Limites de méthode et domaine d'application}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Utiliser cette diapositive pour expliciter la philosophie du projet. La
+        MEF n'est pas automatiquement correcte simplement parce qu'elle est plus
+        détaillée, et le devoir n'est pas automatiquement faible simplement
+        parce qu'il est plus simple. Ce qui compte, c'est que les hypothèses et
+        la mise en œuvre correspondent bien au problème physique.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item La MEF exige une mise en place et une extraction validées
+          \item Le devoir exige des hypothèses valides
+          \item La confiance vient du domaine de validité, pas de la taille du modèle
+        \end{itemize}
+      }
+      \transitionblock{Montrer ensuite la checklist concrète qui a servi à valider la comparaison.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- CHECKLIST --------------------------------------------------------------
+\begin{frame}{Checklist de validation d'ingénierie}
+  \small
+  \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.28\textwidth} >{\RaggedRight\arraybackslash}p{0.46\textwidth} >{\RaggedRight\arraybackslash}p{0.16\textwidth}}
+    \toprule
+    Vérification & Comment elle a été faite & Statut \\
+    \midrule
+    Charges appliquées & Lecture des cartes FORCE et MOMENT et contrôle des totaux & Validé \\
+    Transfert de charge corrigé & Vérification du comportement final de la chaîne CBUSH/RBE3 & Validé \\
+    Logique de coupe à WS = 200 & Extraction des efforts de barre et revue des signes & Validé \\
+    Propriétés de section & Contrôles manuels et tables de géométrie exportées & Validé \\
+    Regroupement rectangulaire de HW2 & Filtrage des éléments de paroi et moyennes groupées & Validé \\
+    Domaine de HW2 pour NACA & Comparaison des hypothèses à la géométrie et à la MEF & Hors domaine \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.6em}
+  \keytakeaway{Chaque ligne de cette checklist est soutenue par un artefact de projet, un script ou un calcul direct.}
+\end{frame}
+
+\begin{speakerframe}{Checklist de validation d'ingénierie}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        C'est la diapositive qui montre que le projet est plus qu'un simple
+        exercice d'ajustement de courbes. Chaque ligne correspond à quelque
+        chose de concret : lecture des charges, validation du chemin de charge
+        corrigé, extraction des efforts sur coupe, tables de géométrie ou
+        comparaisons groupées de cisaillement. Il faut aussi normaliser ici
+        l'idée que déclarer HW2 sur NACA hors domaine est une conclusion
+        validée, et non un résultat manquant.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Entrées vérifiées
+          \item Extraction vérifiée
+          \item Construction du devoir vérifiée
+          \item Domaine de validité vérifié
+        \end{itemize}
+      }
+      \transitionblock{Transformer ensuite cette validation en guidance d'ingénierie : quand utiliser chaque méthode ?}
+  \end{columns}
+\end{speakerframe}
+
+% ---- METHOD CHOICE ----------------------------------------------------------
+\begin{frame}{Quand utiliser quelle méthode}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Commencer par le devoir lorsque}
+        \small
+        \begin{itemize}
+          \item Il faut un dimensionnement rapide ou un contrôle de cohérence
+          \item La section est mono-cellule et quasi rectangulaire
+          \item On veut une référence indépendante face à la MEF
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Précision typique dans ce projet}
+        \small
+        HW1 : environ 3-5\% dans les cas validés\\
+        HW2 : environ 6-11\% pour la famille rectangulaire
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Utiliser la MEF lorsque}
+        \small
+        \begin{itemize}
+          \item La géométrie est courbe ou fortement non prismatique
+          \item La redistribution locale compte
+          \item Le comportement distribué des peaux influence la décision
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Bonne pratique}
+        \small
+        Utiliser les deux ensemble : le devoir pour l'intuition physique, la MEF pour la réponse détaillée.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Quand utiliser quelle méthode}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Transformer ici le projet en recommandations pratiques. Le devoir est
+        précieux car il est rapide et physiquement interprétable. La MEF est
+        précieuse car elle capture tout le détail structurel. Le meilleur
+        workflow ne consiste donc pas à choisir l'une pour toujours, mais à les
+        utiliser ensemble de façon disciplinée.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Le devoir pour la rapidité et l'interprétation
+          \item La MEF pour la réponse structurelle détaillée
+          \item La validation vient de l'usage combiné des deux
+        \end{itemize}
+      }
+      \transitionblock{Montrer ensuite le cadre de validation qui a rendu ce workflow à deux méthodes fiable.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- FRAMEWORK --------------------------------------------------------------
+\begin{frame}{Cadre de validation en cinq niveaux}
+  \begin{enumerate}
+    \item \textbf{Validation des entrées :} charges, moments, chemin de charge corrigé, géométrie.
+    \item \textbf{Validation de l'extraction :} logique de coupe à WS = 200, sommation nodale, filtrage des parois.
+    \item \textbf{Validation des calculs :} centroïde, inerties, logique de panneaux, contrôles ponctuels.
+    \item \textbf{Validation de la comparaison :} même station, même sous-cas, même référence de charge.
+    \item \textbf{Validation de cohérence physique :} régularité spanwise, inversion des sous-cas, tendances géométriques.
+  \end{enumerate}
+
+  \vspace{0.7em}
+  \keytakeaway{Les principaux enseignements du projet viennent d'une validation séparée de chaque étape, pas de la confiance accordée à un seul graphique final.}
+\end{frame}
+
+\begin{speakerframe}{Cadre de validation en cinq niveaux}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Cette diapositive est l'ossature du projet. L'idée est que le travail
+        ne repose pas sur une seule grande comparaison finale. Il valide
+        séparément les entrées, l'extraction, les calculs et la cohérence
+        physique. C'est cela qui permet de distinguer des résultats finaux
+        corrigés d'une vraie limite de méthode analytique.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Chaque contrôle cible un risque différent
+          \item La comparaison équitable a été construite
+          \item Les conclusions sont défendables étape par étape
+        \end{itemize}
+      }
+      \transitionblock{Relier maintenant ces contrôles aux motifs d'erreur physiques observés dans les résultats.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- PHYSICAL EXPLANATIONS --------------------------------------------------
+\begin{frame}{Pourquoi les motifs d'erreur ont du sens physiquement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.48\textwidth}
+      \begin{block}{Pourquoi HW1 reste robuste}
+        \small
+        \begin{itemize}
+          \item La physique dominante de flexion est captée directement
+          \item L'erreur résiduelle se comporte comme un effet d'échelle structuré
+          \item Le traitement géométrique compte plus que la complexité seule
+        \end{itemize}
+      \end{block}
+
+      \begin{block}{Pourquoi HW2 est plus difficile}
+        \small
+        \begin{itemize}
+          \item Le flux de cisaillement est construit à partir de différences d'effort accumulées
+          \item Les parois de longeron amplifient plus les écarts que les peaux
+          \item Les hypothèses géométriques influencent directement la construction
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{Pourquoi NACA sépare les deux}
+        \small
+        \begin{itemize}
+          \item HW1 sur NACA survit après correction géométrique
+          \item HW2 sur NACA échoue parce que le modèle de périmètre est faux
+          \item Cela distingue clairement correction et invalidité
+        \end{itemize}
+      \end{block}
+
+      \keytakeaway{Les erreurs du projet sont des effets d'ingénierie interprétables, pas un bruit numérique aléatoire.}
+  \end{columns}
+\end{frame}
+
+\begin{speakerframe}{Pourquoi les motifs d'erreur ont du sens physiquement}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        C'est ici qu'il faut parler comme un ingénieur. Expliquer que les
+        motifs d'erreur sont cohérents avec la physique : HW1 capte la flexion
+        dominante, HW2 devient plus sensible à la géométrie parce qu'il se
+        construit sur des différences d'effort accumulées, et NACA permet de
+        distinguer un problème de traitement géométrique corrigeable d'une vraie
+        limite de méthode.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item L'erreur de HW1 est structurée
+          \item L'erreur de HW2 est sensible à la géométrie
+          \item NACA révèle à la fois correction et frontière de méthode
+        \end{itemize}
+      }
+      \transitionblock{Résumer maintenant les preuves dans une courte synthèse de validation avant de conclure.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- SUMMARY ----------------------------------------------------------------
+\begin{frame}{Résumé de la validation}
+  \small
+  \begin{tabularx}{\textwidth}{>{\RaggedRight\arraybackslash}p{0.28\textwidth} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}p{0.17\textwidth}}
+    \toprule
+    Catégorie & Preuve représentative & Statut \\
+    \midrule
+    Entrées & Lecture des charges et vérification du chemin de charge corrigé & Vérifié \\
+    Extraction & Logique de coupe ENDL, regroupement ELSH, traitement nodal & Vérifié \\
+    Devoir & Propriétés de section, correction du centroïde, logique de panneaux & Vérifié / borné \\
+    Comparaison & Même station, même référence de charge, mêmes sous-cas & Vérifié \\
+    Limites & Invalidité de HW2 sur NACA explicitement documentée & Vérifié \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.6em}
+  \keytakeaway{Les conclusions sont traçables car chaque catégorie repose sur des preuves directes du projet.}
+\end{frame}
+
+\begin{speakerframe}{Résumé de la validation}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Traiter cette diapositive comme une diapositive d'audit. À ce stade, le
+        public doit sentir que l'exposé n'a pas surinterprété les résultats et
+        que chaque conclusion peut être reliée à un script, une figure, un CSV
+        ou un calcul direct dans le workflow du projet.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item Appuyé par des preuves
+          \item Conscient du domaine de validité
+          \item Interprété physiquement
+        \end{itemize}
+      }
+      \transitionblock{Terminer avec une diapositive de conclusion courte qui résume l'issue d'ingénierie du projet.}
+  \end{columns}
+\end{speakerframe}
+
+% ---- CONCLUSIONS ------------------------------------------------------------
+\begin{frame}{Conclusions}
+  \begin{enumerate}
+    \item HW1 est précis et fiable sur les cas de wingbox corrigés lorsque la géométrie et le chargement sont correctement construits.
+    \item HW2 reste utile pour la famille rectangulaire mais ne doit pas être étendu au cas NACA courbe.
+    \item La qualité de la comparaison dépend autant de l'extraction et de la construction que des formules finales.
+    \item NACA a demandé une correction géométrique pour HW1 et une limite de domaine pour HW2.
+    \item Le résultat le plus fort du projet est le workflow de comparaison validé lui-même.
+  \end{enumerate}
+
+  \vspace{0.7em}
+  \keytakeaway{Nous savons désormais quand la MEF et le devoir doivent s'accorder, quand ils ne doivent pas s'accorder, et comment défendre cette affirmation physiquement.}
+\end{frame}
+
+\begin{speakerframe}{Conclusions}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \column{0.58\textwidth}
+      \sayblock{
+        Conclure en revenant à la promesse de l'introduction. Le projet n'a pas
+        seulement comparé la MEF et le devoir ; il a établi quand cette
+        comparaison est significative. Le livrable le plus fort n'est donc pas
+        une seule valeur de MAPE, mais un workflow d'ingénierie défendable pour
+        la comparaison des charges internes.
+      }
+    \column{0.40\textwidth}
+      \focusblock{
+        \begin{itemize}
+          \item HW1 robuste
+          \item HW2 conditionnel
+          \item Interprétation sensible à la géométrie
+          \item Workflow validé
+        \end{itemize}
+      }
+      \dontforgetblock{Finir sur le workflow et sur les limites de méthode, pas sur l'historique du débogage.}
+      \transitionblock{Au besoin, passer à l'annexe pour les noms exacts de fichiers, les figures et les tables de référence.}
+  \end{columns}
+\end{speakerframe}
